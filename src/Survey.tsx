@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, type FormEvent } from "react";
-import { attendance, standouts } from "./survey-options";
+import { attendance, japanInterest, jfAttendance, standouts } from "./survey-options";
 
 import intro from "./sag5/intro-clean.mp4";
 import logo from "./sag5/logo.png";
@@ -20,6 +20,8 @@ const words = {
     favorites: "ສິ່ງທີ່ທ່ານປະທັບໃຈ",
     standout: "ສ່ວນໃດຂອງການສະແດງທີ່ທ່ານປະທັບໃຈທີ່ສຸດ?",
     firstTime: "ນີ້ແມ່ນຄັ້ງທຳອິດທີ່ທ່ານມາຊົມ Sounds and Gestures ບໍ?",
+    japanInterest: "ການເພີ່ມຄວາມສົນໃຈ ແລະ ຄວາມເຂົ້າໃຈກ່ຽວກັບປະເທດຍີ່ປຸ່ນ",
+    jfAttendance: "ຈຳນວນຄັ້ງທີ່ເຄີຍເຂົ້າຮ່ວມກິດຈະກຳຂອງ JF ຜ່ານມາ",
     notes: "ຂໍ້ສະເໜີ ແລະ ຄຳຖາມ", optional: "ຕອບຫຼືຂ້າມກໍໄດ້",
     feedback: "ມີຫຍັງທີ່ຢາກໃຫ້ປັບປຸງໃນຄັ້ງຕໍ່ໄປ?",
     question: "ຢາກຖາມຫຍັງກັບສິລະປິນ ຫຼື ທີມງານ?",
@@ -39,6 +41,8 @@ const words = {
     favorites: "What stood out",
     standout: "Which part of the performance stood out most?",
     firstTime: "Was this your first Sounds and Gestures event?",
+    japanInterest: "Increased interest in and understanding of Japan",
+    jfAttendance: "Number of times you have attended Japan Foundation (JF) events",
     notes: "Feedback and questions", optional: "Optional",
     feedback: "What could we improve next time?",
     question: "What would you like to ask the artists or event team?",
@@ -115,6 +119,7 @@ export default function Survey() {
           key: submissionKey.current, language,
           overall: Number(field("overall")), theme: Number(field("theme")), production: Number(field("production")),
           standout: field("standout"), firstTime: field("firstTime"), feedback: field("feedback"),
+          japanInterest: Number(field("japanInterest")), jfAttendance: field("jfAttendance"),
           question: field("question"), website: field("website"),
         }),
       });
@@ -185,6 +190,18 @@ export default function Survey() {
                   {attendance.map(option => <label key={option[0]}><input name="firstTime" type="radio" value={option[0]} required /><span>{option[index]}</span></label>)}
                 </div>
               </fieldset>
+              <label className="field">{copy.japanInterest}
+                <select name="japanInterest" defaultValue="" required>
+                  <option value="" disabled>{copy.select}</option>
+                  {japanInterest.map(option => <option key={option[0]} value={option[0]}>{option[index]}</option>)}
+                </select>
+              </label>
+              <label className="field">{copy.jfAttendance}
+                <select name="jfAttendance" defaultValue="" required>
+                  <option value="" disabled>{copy.select}</option>
+                  {jfAttendance.map(option => <option key={option[0]} value={option[0]}>{option[index]}</option>)}
+                </select>
+              </label>
             </section>
             <section aria-labelledby="notes">
               <h2 id="notes">{copy.notes} <small>{copy.optional}</small></h2>
